@@ -1,8 +1,8 @@
-# Env Manager
+# Env Sibling
 
-Open a `.env` or `.env.*` file in the desktop VS Code editor. Env Manager compares files in the same directory and updates the comparison as you type or as files change on disk.
+Open a `.env` or `.env.*` file in the desktop VS Code editor. Env Sibling compares files in the same directory and updates the comparison as you type or as files change on disk.
 
-Env Manager also checks workspace folders for `.env.example`. When `.env` is absent, **Create .env** creates and opens it with the template's keys in order and blank values. When `.env` is missing keys, **Add Missing Keys** opens it and appends blank assignments. Fill in the values and save the changes in VS Code.
+Env Sibling also checks workspace folders for `.env.example`. When `.env` is absent, **Create .env** creates and opens it with the template's keys in order and blank values. When `.env` is missing keys, **Add Missing Keys** opens it and appends blank assignments. Fill in the values and save the changes in VS Code.
 
 - **Yellow** lines have a different value in at least one sibling environment file. The inline hint names the files that differ.
 - **Green** lines match all sibling environment files that define that key. Hover to see which files were compared.

@@ -1,6 +1,6 @@
 {
-  "name": "env-manager",
-  "displayName": "Env Manager",
+  "name": "env-sibling",
+  "displayName": "Env Sibling",
   "description": "See matching values, differing values, and missing template keys in the dotenv editor.",
   "version": "0.1.0",
   "publisher": "ShionMaker",
