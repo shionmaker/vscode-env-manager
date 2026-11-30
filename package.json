@@ -3,16 +3,29 @@
   "displayName": "Env Manager",
   "description": "See matching values, differing values, and missing template keys in the dotenv editor.",
   "version": "0.1.0",
-  "publisher": "local-tools",
+  "publisher": "ShionMaker",
   "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/shionmaker/vscode-env-manager.git"
   },
-  "engines": { "vscode": "^1.96.0" },
-  "categories": ["Other"],
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
   "main": "./extension.cjs",
-  "extensionKind": ["workspace"],
-  "capabilities": { "virtualWorkspaces": false, "untrustedWorkspaces": { "supported": true } },
-  "activationEvents": ["onStartupFinished"]
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ]
 }
