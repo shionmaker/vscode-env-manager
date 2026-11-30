@@ -1,0 +1,6 @@
+.vscode/**
+*.vsix
+.env
+.env.*
+*.tmp
+*.bak
