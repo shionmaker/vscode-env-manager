@@ -58,8 +58,8 @@ function watchSetup(context, addCommand) {
       notified.set(id, signature)
       const label = vscode.workspace.asRelativePath(state.local, true)
       const count = state.missing?.length
-      const message = state.create ? `Env Manager found .env.example but no ${label}. Create it with blank values?` :
-        `Env Manager found ${count} missing ${count === 1 ? 'key' : 'keys'} in ${label} from .env.example.`
+      const message = state.create ? `Env Sibling found .env.example but no ${label}. Create it with blank values?` :
+        `Env Sibling found ${count} missing ${count === 1 ? 'key' : 'keys'} in ${label} from .env.example.`
       const action = state.create ? createAction : addAction
       try {
         const clicked = await vscode.window.showInformationMessage(message, action)
@@ -75,7 +75,7 @@ function watchSetup(context, addCommand) {
       } catch (error) {
         if (error.code !== 'EEXIST') {
           notified.delete(id)
-          void vscode.window.showWarningMessage('Env Manager could not update .env. Check that the folder and file are writable.')
+          void vscode.window.showWarningMessage('Env Sibling could not update .env. Check that the folder and file are writable.')
         }
       } finally {
         if (!disposed && state.create) schedule(directory)

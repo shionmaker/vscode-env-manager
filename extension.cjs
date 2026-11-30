@@ -47,7 +47,7 @@ async function directoryFiles(directory, openDocs) {
 }
 
 function activate(context) {
-  const diagnostics = vscode.languages.createDiagnosticCollection('Env Manager')
+  const diagnostics = vscode.languages.createDiagnosticCollection('Env Sibling')
   const lensChanges = new vscode.EventEmitter()
   const sameStyle = vscode.window.createTextEditorDecorationType({ color: new vscode.ThemeColor('charts.green') })
   const differentStyle = vscode.window.createTextEditorDecorationType({
@@ -136,7 +136,7 @@ function activate(context) {
         if (missing.length) {
           const range = document.lineAt(0).range
           const diagnostic = new vscode.Diagnostic(range, `Missing from this file (${templateName})\n${missing.join(', ')}`, vscode.DiagnosticSeverity.Warning)
-          diagnostic.source = 'Env Manager'
+          diagnostic.source = 'Env Sibling'
           diagnostic.code = diagnosticCode
           diagnostics.set(document.uri, [diagnostic])
           missingByDocument.set(document.uri.toString(), missing)
@@ -172,7 +172,7 @@ function activate(context) {
     }),
     vscode.languages.registerCodeActionsProvider(selector, {
       provideCodeActions(document, _range, { diagnostics: relevant }) {
-        const diagnostic = relevant.find(item => item.source === 'Env Manager' && item.code === diagnosticCode)
+        const diagnostic = relevant.find(item => item.source === 'Env Sibling' && item.code === diagnosticCode)
         if (!diagnostic) return []
         const action = new vscode.CodeAction('Add missing keys with empty values', vscode.CodeActionKind.QuickFix)
         action.diagnostics = [diagnostic]
@@ -194,7 +194,7 @@ function activate(context) {
       const prefix = source && !source.endsWith('\n') ? newline : ''
       const block = blankAssignments(missing, newline)
       const applied = await editor.edit(edit => edit.insert(document.positionAt(source.length), prefix + block))
-      if (!applied) await vscode.window.showWarningMessage('Env Manager could not add the keys. Try again.')
+      if (!applied) await vscode.window.showWarningMessage('Env Sibling could not add the keys. Try again.')
     }),
     { dispose() {
       generation++
